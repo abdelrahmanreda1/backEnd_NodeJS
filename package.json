@@ -1,10 +1,10 @@
 {
-  "name": "session-5",
+  "name": "nodejs-courses-project",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "app.js",
   "scripts": {
-    "run:dev": "nodemon index.js"
+    "run:dev": "nodemon app.js"
   },
   "keywords": [],
   "author": "",

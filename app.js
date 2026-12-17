@@ -1,4 +1,3 @@
-
 require('dotenv').config()
 const express = require('express');
 const path = require('path');
@@ -20,7 +19,10 @@ const url = process.env.MONGO_URL;
 
 mongoose.connect(url).then(() => {
     console.log('mongodb server started')
-})
+}
+).catch((err) => {
+    console.log('mongodb server error: ', err)
+});
 
 app.use(cors())
 app.use(express.json());
@@ -48,6 +50,6 @@ app.use((error, req, res, next) => {
 
 
 
-app.listen(process.env.PORT || 4000, () => {
-    console.log('listening on port: 4000');
-});
+    app.listen(process.env.PORT || 5004, () => {
+    console.log('listening on port: ' , process.env.PORT);
+    });

@@ -13,7 +13,7 @@ const allowedTo = require('../middleware/allowedTo');
 
 router.route('/')
             .get(courseController.getAllCourses)
-            .post(verifyToken, allowedTo(userRoles.MANGER), validationSchema(), courseController.addCourse);
+            .post(verifyToken, allowedTo(userRoles.ADMIN, userRoles.MANGER), validationSchema(), courseController.addCourse);
 
 
 router.route('/:courseId')
