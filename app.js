@@ -45,9 +45,12 @@ app.use((error, req, res, next) => {
     res.status(error.statusCode || 500).json({status: error.statusText || httpStatusText.ERROR, message: error.message, code: error.statusCode || 500, data: null});
 })
 
+if (require.main === module) {
     app.listen(process.env.PORT || 5004, () => {
-    console.log('listening on port: ' , process.env.PORT);
+        console.log('listening on port:', process.env.PORT || 5004);
     });
+}
 
 module.exports = app;
+
 

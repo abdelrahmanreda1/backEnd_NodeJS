@@ -4,6 +4,7 @@
   "description": "",
   "main": "app.js",
   "scripts": {
+    "start": "node app.js",
     "run:dev": "nodemon app.js"
   },
   "keywords": [],
@@ -24,6 +25,6 @@
     "nodemon": "^3.0.1"
   },
   "engines": {
-  "node": "26.x"
-}
+    "node": "26.x"
+  }
 }
