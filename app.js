@@ -27,6 +27,10 @@ mongoose.connect(url).then(() => {
 app.use(cors())
 app.use(express.json());
 
+app.get('/health', (req, res) => {
+    res.status(200).json({ status: 'ok', message: 'Backend API is running' });
+});
+
 const coursesRouter = require('./routes/courses.route');
 const usersRouter = require('./routes/users.route');
 
@@ -52,5 +56,6 @@ if (require.main === module) {
 }
 
 module.exports = app;
+
 
 
